@@ -265,6 +265,21 @@ ${rows.map(r => `      <div class="gallery-row is-${r.kind}${r.side ? ' is-' + r
 
 workPages.forEach(f => f());
 
+/* ---------- works, even-grid version (for comparison with the masonry) ----------
+   Same cards, every cover cropped 4:3 landscape, an even 3-column grid with more air. Lives at grid/. */
+if (!SHELL) {
+  const gridPath = k => k === cats[0].key ? 'grid' : `grid/${k}`;
+  const gridTabs = cats.map(c => [gridPath(c.key), c.label]);
+  for (const c of cats) {
+    const p = gridPath(c.key);
+    const list = projects.filter(x => x.category === c.key);
+    page(p, c.key === cats[0].key ? 'Selected Works' : `${c.label} Works`, 'works', `${head(p, 'Selected Works', gridTabs, 'Project categories')}
+<div class="work-grid">
+${list.map((x, i) => '  ' + card(p, x, i, { forceLandscape: true })).join('\n')}
+</div>`, { description: `${c.label} projects by ${site.name}.`, bodyClass: 'is-grid' });
+  }
+}
+
 /* ---------- press ---------- */
 const pressTabs = [['press', 'Media'], ['press/awards', 'Awards'], ['press/events', 'Events']];
 const pressGrid = (p, items, cta) => `<ul class="press-grid">

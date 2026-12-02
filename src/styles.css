@@ -174,6 +174,18 @@ h1, h2, h3 { font-weight: 400; }
   .card-title { position: static; height: auto; opacity: 1; transform: none; padding-top: 10px; font-weight: 300; }
 }
 
+/* ---------- works, even-grid version (grid/) ----------
+   Every cover 4:3, three equal columns. One wider measure for the page edge, the space between columns and
+   the space between rows, so the grid keeps the equal-padding rule with more air around each photo. */
+.is-grid { --wg: calc(var(--gutter) * 1.4); }
+.is-grid .page-head { padding-left: var(--wg); padding-right: var(--wg); }
+.work-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--wg);
+  padding: 0 var(--wg) calc(var(--wg) * 1.5);
+}
+@media (max-width: 860px) { .work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .work-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- project page ----------
    The hero holds still under the header; the rest of the page slides up over it like a sheet. */
 .is-project main { overflow: clip; }

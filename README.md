@@ -89,7 +89,7 @@ On project pages, clicking a photo enlarges it in place: it grows from its spot 
 
 Cloudflare Pages (free, unlimited bandwidth): Workers & Pages > Create > Pages > Connect to Git, pick this repo, framework preset *None*, build command `npm run build`, output directory `dist`. Every commit deploys, and every branch gets its own preview link. Netlify works the same way.
 
-A staging copy also publishes to GitHub Pages on every change (`.github/workflows/preview.yml`), marked noindex so it never competes with the real site in search. The pared-back `--shell` copy publishes beside it at `/draft/`. It needs the repo to be public, or a paid GitHub plan once it's private; Cloudflare Pages has no such limit.
+A staging copy also publishes to GitHub Pages on every change (`.github/workflows/preview.yml`), marked noindex so it never competes with the real site in search. The pared-back `--shell` copy publishes beside it at `/draft/`. `grid/` is an even-grid version of Selected Works (every cover 4:3, three equal columns, more space) built alongside the masonry for comparison; delete that block in build.mjs, or swap it in for `works/`, once one is chosen. It needs the repo to be public, or a paid GitHub plan once it's private; Cloudflare Pages has no such limit.
 
 Point the domain at it once the import is done and checked.
 
